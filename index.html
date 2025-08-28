@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Maikalaal Certification</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Are you a true Maikalaal? Take the ultimate test to prove your mettle and earn your official certification. A fun prank website to share with friends.">
+    <meta name="keywords" content="maikalaal, prank website, funny certificate, indian meme, funny quiz, online prank">
+    
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.maikalaal.com/">
+    <meta property="og:title" content="Official Maikalaal Certification">
+    <meta property="og:description" content="I just got certified as an official Maikalaal! Take the test and see if you have what it takes.">
+    <meta property="og:image" content="https://placehold.co/1200x630/111827/FBBF24?text=MAIKALAAL%0ACERTIFIED">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="http://www.maikalaal.com/">
+    <meta name="twitter:title" content="Official Maikalaal Certification">
+    <meta name="twitter:description" content="I just got certified as an official Maikalaal! Take the test and see if you have what it takes.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/111827/FBBF24?text=MAIKALAAL%0ACERTIFIED">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Teko:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 50px; /* Add padding to prevent footer overlap */
+        }
+        .teko-title {
+            font-family: 'Teko', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <div id="main-container" class="w-full max-w-md mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 transition-all duration-500">
+        
+        <!-- Initial View -->
+        <div id="intro" class="text-center">
+            <h1 class="teko-title text-5xl md:text-6xl font-bold text-yellow-400 tracking-wider">MAIKALAAL</h1>
+            <p class="text-lg md:text-xl text-gray-300 mt-2">Official Certification Institute</p>
+            <p class="mt-6 text-gray-400">Are you a true Maikalaal? Do you have what it takes? Only the brave dare to find out.</p>
+            <button id="start-btn" class="mt-8 w-full bg-yellow-400 text-gray-900 font-bold py-3 px-6 rounded-lg text-lg hover:bg-yellow-500 transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-yellow-300">
+                Prove Your Mettle!
+            </button>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz" class="hidden">
+            <h2 class="teko-title text-3xl md:text-4xl text-center text-yellow-400">The Ultimate Test</h2>
+            <div id="question-container" class="mt-6">
+                <!-- Questions will be injected here by JS -->
+            </div>
+            <div class="mt-6 flex justify-between">
+                <button id="prev-btn" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+                <button id="next-btn" class="bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-lg hover:bg-yellow-500 transition">Next</button>
+            </div>
+             <div class="w-full bg-gray-700 rounded-full h-2.5 mt-6">
+                <div id="progress-bar" class="bg-yellow-400 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <!-- Name Input View -->
+        <div id="name-input-view" class="hidden text-center">
+             <h2 class="teko-title text-3xl md:text-4xl text-center text-yellow-400">One Final Step...</h2>
+             <p class="mt-4 text-gray-400">To whom shall we bestow this great honor? Enter the name of the legend.</p>
+             <input type="text" id="name-input" placeholder="Enter Your Name" class="mt-6 w-full bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block p-3">
+             <button id="generate-cert-btn" class="mt-6 w-full bg-yellow-400 text-gray-900 font-bold py-3 px-6 rounded-lg text-lg hover:bg-yellow-500 transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-yellow-300 disabled:opacity-50" disabled>Generate Certificate</button>
+        </div>
+
+        <!-- Certificate View -->
+        <div id="certificate" class="hidden text-center p-6 md:p-8 bg-white text-gray-900 rounded-xl shadow-lg border-8 border-yellow-400 relative">
+            <div class="absolute top-0 left-0 w-full h-full bg-repeat opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+            <h1 class="teko-title text-4xl md:text-5xl font-bold text-gray-800">CERTIFICATE OF</h1>
+            <h2 class="teko-title text-5xl md:text-6xl font-extrabold text-yellow-500 -mt-2">MAIKALAAL</h2>
+            <p class="text-lg mt-4">This certificate is proudly presented to</p>
+            <p id="cert-name" class="text-3xl md:text-4xl font-bold my-4 border-b-2 border-gray-300 pb-2"></p>
+            <p class="text-base">For demonstrating unparalleled courage, unmatched swagger, and the heart of a lion. You have officially been recognized as a certified legend.</p>
+            <p class="mt-6 text-sm text-gray-500">Issued by the International Maikalaal Federation</p>
+            <div class="mt-8">
+                <button id="share-btn" class="bg-blue-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-600 transition mr-2">Share</button>
+                <button id="start-over-btn" class="bg-gray-700 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-600 transition">Start Over</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 p-4 text-center text-xs text-gray-500 bg-gray-900">
+        <p>Designed & Developed by: <a href="mailto:ifo@manpasand.com" class="hover:underline text-gray-400">info@manpasand.com</a></p>
+    </footer>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const introView = document.getElementById('intro');
+        const quizView = document.getElementById('quiz');
+        const nameInputView = document.getElementById('name-input-view');
+        const certificateView = document.getElementById('certificate');
+        const mainContainer = document.getElementById('main-container');
+
+        const questionContainer = document.getElementById('question-container');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const nameInput = document.getElementById('name-input');
+        const generateCertBtn = document.getElementById('generate-cert-btn');
+
+        const certName = document.getElementById('cert-name');
+        const shareBtn = document.getElementById('share-btn');
+        const startOverBtn = document.getElementById('start-over-btn');
+
+        // --- Full Question Bank ---
+        const allQuestions = [
+            { question: "A scooter cuts you off in traffic. You:", options: ["Sigh and carry on. Life's too short.", "Honk aggressively for 10 seconds straight.", "Follow them to the next red light and give 'the look'.", "Get out of your car and challenge them to a dance-off."] },
+            { question: "The last piece of samosa is on the plate. You:", options: ["Offer it to someone else.", "Politely ask if anyone wants it.", "Stare at it until everyone gives up.", "Take it. It was always yours."] },
+            { question: "Your friend says their favorite movie is better than Sholay. You:", options: ["Respect their opinion.", "Explain calmly why they are wrong.", "Question their life choices.", "Friendship is over. Immediately."] },
+            { question: "How do you take your chai?", options: ["With a hint of cardamom and ginger.", "Strong, like my opinions.", "So much sugar it's basically a dessert.", "I don't drink chai, I drink raw determination."] },
+            { question: "The DJ plays 'Tunak Tunak Tun'. You:", options: ["Nod your head politely.", "Hit the dance floor with the signature moves.", "Request a different song.", "You ARE the DJ, and you played it."] },
+            { question: "Someone asks you for directions. You:", options: ["Helpfully point them the right way.", "Give them a 20-minute lecture on the area's history.", "Give them wrong directions for fun.", "Tell them, 'A true Maikalaal finds their own way.'"] },
+            { question: "Your phone battery is at 1%. You:", options: ["Frantically search for a charger.", "Accept your fate and let it die.", "Use the last 1% to order biryani.", "A Maikalaal's phone never dies."] },
+            { question: "What is the ultimate sign of respect?", options: ["A firm handshake.", "Calling someone 'Bhai'.", "Giving them the bigger piece of naan.", "Silence when they are speaking."] },
+            { question: "You're offered the last gulab jamun. You:", options: ["Politely decline.", "Cut it in half to share.", "Eat it in one bite without breaking eye contact.", "There was no offer. It was yours to begin with."] },
+            { question: "How do you bargain with a street vendor?", options: ["Pay the asking price.", "Start at 50% off and negotiate.", "Befriend the vendor, then ask for a 'special price'.", "The vendor pays you for the honor of the sale."] }
+        ];
+
+        let selectedQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let audioCtx; // Define AudioContext in a broader scope
+
+        // --- Event Listeners ---
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+        nameInput.addEventListener('input', () => {
+            generateCertBtn.disabled = nameInput.value.trim() === '';
+        });
+        generateCertBtn.addEventListener('click', showCertificate);
+        shareBtn.addEventListener('click', shareCertificate);
+        startOverBtn.addEventListener('click', resetApp);
+
+        // --- Functions ---
+        
+        // NEW: Function to play the fart sound
+        function playFartSound() {
+            // Create an AudioContext. It's best practice to create it once.
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            // Sound characteristics
+            const startTime = audioCtx.currentTime;
+            oscillator.type = 'sawtooth';
+            
+            // Pitch (frequency) modulation for the classic sound
+            oscillator.frequency.setValueAtTime(120, startTime);
+            oscillator.frequency.exponentialRampToValueAtTime(80, startTime + 0.1);
+            oscillator.frequency.linearRampToValueAtTime(40, startTime + 0.3);
+
+            // Volume (gain) modulation for the burst effect
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(0.8, startTime + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
+
+            oscillator.start(startTime);
+            oscillator.stop(startTime + 0.5);
+        }
+
+        function startQuiz() {
+            selectedQuestions = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 4);
+            userAnswers = new Array(selectedQuestions.length).fill(null);
+            currentQuestionIndex = 0;
+
+            introView.classList.add('hidden');
+            quizView.classList.remove('hidden');
+            mainContainer.classList.add('md:max-w-lg');
+            displayQuestion(currentQuestionIndex);
+        }
+
+        function displayQuestion(index) {
+            const q = selectedQuestions[index];
+            questionContainer.innerHTML = `
+                <p class="text-lg md:text-xl font-semibold mb-4">${index + 1}. ${q.question}</p>
+                <div class="space-y-3">
+                    ${q.options.map((option, i) => `
+                        <div>
+                            <input type="radio" id="option${i}" name="question${index}" value="${i}" class="hidden peer">
+                            <label for="option${i}" class="block cursor-pointer p-3 rounded-lg bg-gray-700 text-gray-300 peer-checked:bg-yellow-400 peer-checked:text-gray-900 peer-checked:font-bold transition">
+                                ${option}
+                            </label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            updateButtons();
+            updateProgressBar();
+            
+            const radios = questionContainer.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                if (userAnswers[index] !== null && parseInt(radio.value) === userAnswers[index]) {
+                    radio.checked = true;
+                }
+                radio.addEventListener('change', (e) => {
+                    userAnswers[index] = parseInt(e.target.value);
+                    updateButtons();
+                });
+            });
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = currentQuestionIndex === 0;
+            if (currentQuestionIndex === selectedQuestions.length - 1) {
+                nextBtn.textContent = 'Finish';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+            nextBtn.disabled = userAnswers[currentQuestionIndex] === null;
+        }
+        
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex) / selectedQuestions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < selectedQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+            } else {
+                progressBar.style.width = `100%`;
+                setTimeout(() => {
+                    quizView.classList.add('hidden');
+                    nameInputView.classList.remove('hidden');
+                }, 300);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+            }
+        }
+        
+        function showCertificate() {
+            const name = nameInput.value.trim();
+            if (name) {
+                // Play the sound first!
+                playFartSound();
+
+                certName.textContent = name;
+                nameInputView.classList.add('hidden');
+                certificateView.classList.remove('hidden');
+                mainContainer.classList.remove('md:max-w-lg');
+            }
+        }
+
+        function shareCertificate() {
+            const url = 'http://www.maikalaal.com/';
+            const tempInput = document.createElement('input');
+            document.body.appendChild(tempInput);
+            tempInput.value = `I just got certified as an official Maikalaal at ${url}! See if you have what it takes.`;
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                shareBtn.textContent = 'Copied!';
+                shareBtn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                shareBtn.classList.add('bg-green-500');
+                shareBtn.disabled = true;
+
+                setTimeout(() => {
+                    shareBtn.textContent = 'Share';
+                    shareBtn.classList.remove('bg-green-500');
+                    shareBtn.classList.add('bg-blue-500', 'hover:bg-blue-600');
+                    shareBtn.disabled = false;
+                }, 3000);
+
+            } catch (err) {
+                console.error('Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        function resetApp() {
+            certificateView.classList.add('hidden');
+            introView.classList.remove('hidden');
+            
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            selectedQuestions = [];
+            
+            nameInput.value = '';
+            generateCertBtn.disabled = true;
+            progressBar.style.width = '0%';
+        }
+    </script>
+</body>
+</html>
